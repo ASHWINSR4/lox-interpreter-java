@@ -28,11 +28,19 @@ public class Main {
       System.exit(1);
     }
 
-    // TODO: Uncomment the code below to pass the first stage
-    if(fileContents.length()>0){
-      throw new RuntimeException("Scanner not implemented yet");
-    }else{
-      System.out.println("EOF  null");
+    for (int i = 0; i < fileContents.length(); i++) {
+      char c = fileContents.charAt(i);
+
+      switch (c) {
+        case '(':
+          System.out.println("LEFT_PAREN ( null");
+          break;
+        case ')':
+          System.out.println("RIGHT_PAREN ) null");
+          break;
+      }
     }
+
+    System.out.println("EOF  null");
   }
 }
