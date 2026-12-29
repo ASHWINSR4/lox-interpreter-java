@@ -32,7 +32,7 @@ public class Main {
     if(fileContents.length()>0){
       throw new RuntimeException("Scanner not implemented yet");
     }else{
-      System.out.println("EOF null");
+      System.out.println("EOF  null");
     }
   }
 }
