@@ -28,6 +28,8 @@ public class Main {
       System.exit(1);
     }
 
+    boolean haderror = false;
+
     for (int i = 0; i < fileContents.length(); i++) {
       char c = fileContents.charAt(i);
 
@@ -68,9 +70,13 @@ public class Main {
         case ';':
             System.out.println("SEMICOLON ; null");
             break;
+
+        default:
+          System.err.println("Unexpected character: " + c);
       }
     }
 
     System.out.println("EOF  null");
+    if (haderror) System.exit(65);
   }
 }
