@@ -1,11 +1,11 @@
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 
 public class Main {
   public static void main(String[] args) {
     // You can use print statements as follows for debugging, they'll be visible when running tests.
-    System.err.println("Logs from your program will appear here!");
 
     if (args.length < 2) {
       System.err.println("Usage: ./your_program.sh tokenize <filename>");
@@ -30,53 +30,12 @@ public class Main {
 
     boolean haderror = false;
 
-    for (int i = 0; i < fileContents.length(); i++) {
-      char c = fileContents.charAt(i);
-
-      switch (c) {
-        case '(':
-          System.out.println("LEFT_PAREN ( null");
-          break;
-        case ')':
-          System.out.println("RIGHT_PAREN ) null");
-          break;
-        case '{':
-          System.out.println("LEFT_BRACE { null");
-          break;
-        case '}':
-          System.out.println("RIGHT_BRACE } null");
-            break;
-
-        case ',':
-          System.out.println("COMMA , null");
-          break;
-
-        case '*':
-            System.out.println("STAR * null");
-            break;
-
-        case '.':
-          System.out.println("DOT . null");
-          break;
-
-        case '-':
-            System.out.println("MINUS - null");
-            break;
-
-        case '+':
-            System.out.println("PLUS + null");
-            break;
-
-        case ';':
-            System.out.println("SEMICOLON ; null");
-            break;
-
-        default:
-          System.err.println("Unexpected character: " + c);
-      }
+    Scanner scanner =  new Scanner(fileContents);
+    List<Token> tokens = scanner.ScanTokens();
+    for(Token toekn:tokens){
+      System.out.println(toekn);
     }
 
-    System.out.println("EOF  null");
     if (haderror) System.exit(65);
   }
 }
