@@ -82,6 +82,16 @@ public class Scanner {
                         add(TokenType.GREATER, c);
                     }
                     break;
+
+                case '/':
+                    if (i + 1 < source.length() && source.charAt(i + 1) == '/') {
+                        while (i + 1 < source.length() && source.charAt(i + 1) != '\n') {
+                            i++;
+                        }
+                    } else {
+                        add(TokenType.SLASH, c);
+                    }
+                    break;
                 case ' ':
                 case '\t':
                 case '\r':
